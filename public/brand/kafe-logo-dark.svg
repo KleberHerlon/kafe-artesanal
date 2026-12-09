@@ -1,0 +1,15 @@
+<svg width="640" height="240" viewBox="0 0 640 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="240" rx="24" fill="#140D09"/>
+  <g transform="translate(48, 46) scale(2.2)">
+    <circle cx="32" cy="34" r="24" stroke="#DFA566" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="M23.5 50.5C15.8 46.2 13.6 35.8 18.4 26.2C23.2 16.6 33.4 12.1 40.9 16.4C48.4 20.7 50.3 31.4 45.4 41.0C40.5 50.6 31.2 54.8 23.5 50.5Z" stroke="#DFA566" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.2 49.8C29.4 44.2 27.6 37.2 31.8 32.0C35.8 27.0 34.4 20.2 39.8 15.8C42.2 13.8 44.8 10.6 43.2 7.2" stroke="#DFA566" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M36.5 16.8C37.2 10.5 43.4 6.2 51.2 7.2C50.4 14.8 44.2 19.2 36.5 16.8Z" stroke="#8CA46B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M37.5 16.2C41.2 13.5 45.2 10.8 49.2 8.4" stroke="#8CA46B" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="48.5" cy="19.5" r="2.3" fill="#C98A4B"/>
+  </g>
+  <text x="220" y="114" fill="#F7F2E8" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="600" letter-spacing="-1.5">Kaf<tspan fill="#DFA566">é</tspan></text>
+  <text x="223" y="148" fill="#8CA46B" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.8">CAFÉ ARTESANAL 100% ARÁBICA · HELIODORA-MG</text>
+  <text x="223" y="182" fill="#F7F2E8" font-family="Georgia, serif" font-size="17" font-weight="600">Paulo Cesar de Oliveira  ·  WhatsApp &amp; Pix: (12) 98138-7012</text>
+  <text x="223" y="205" fill="#C98A4B" font-family="Arial, sans-serif" font-size="12" font-weight="600">@kafeartesanal  ·  Rua Francisco Darli Campos, 36 · Residencial União · SJC</text>
+</svg>

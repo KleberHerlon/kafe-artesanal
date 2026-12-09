@@ -1,0 +1,31 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    # Segunda e quinta às 09:00 UTC (~06:00 BRT) para evitar pausa automática no plano gratuito
+    - cron: '0 9 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar REST e Keep-Alive do Supabase
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Variáveis VITE_SUPABASE_URL ou VITE_SUPABASE_ANON_KEY não configuradas."
+            exit 1
+          fi
+          status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            "${SUPABASE_URL%/}/rest/v1/kafe_products?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "REST HTTP status: $status"
+          test "$status" -ge 200 -a "$status" -lt 300
+          keep_status=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+            "${SUPABASE_URL%/}/functions/v1/keepalive?source=github-cron")
+          echo "Keepalive HTTP status: $keep_status"
+          test "$keep_status" -ge 200 -a "$keep_status" -lt 300

@@ -1,0 +1,19 @@
+# Dependencies & Build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Wrangler / Cloudflare
+.wrangler
+
+# Logs & Editor
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

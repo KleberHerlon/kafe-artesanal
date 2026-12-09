@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-espresso: #140D09;
+  --color-espresso-soft: #1E140E;
+  --color-roast: #2B1C13;
+  --color-parchment: #F7F2E8;
+  --color-parchment-deep: #EDE4D3;
+  --color-crema: #C98A4B;
+  --color-crema-bright: #DFA566;
+  --color-olive: #4E6137;
+  --color-olive-deep: #3D4F2B;
+  --color-olive-soft: #7E9162;
+  --color-cherry: #9E4229;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Textura sutil de papel/grão editorial */
+.editorial-grain {
+  background-image: radial-gradient(rgba(223, 165, 102, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.parchment-grain {
+  background-image: radial-gradient(rgba(30, 20, 14, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@keyframes gentle-steam {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-steam {
+  animation: gentle-steam 3.6s ease-in-out infinite;
+}
