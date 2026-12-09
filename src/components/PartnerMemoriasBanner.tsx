@@ -4,8 +4,8 @@ import { ExternalLink, BookHeart } from 'lucide-react';
 export const PartnerMemoriasBanner: React.FC = () => {
   return (
     <section
-      aria-label="Parceiro Cultural Memórias"
-      className="parchment-grain bg-[#F7F2E8] pb-20 text-[#1E140E]"
+      aria-label="Convite Gratuito para o Memórias"
+      className="parchment-grain bg-[#F7F2E8] py-14 text-[#1E140E]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl border border-[#C98A4B]/35 bg-[#1A110C] p-7 text-[#F7F2E8] shadow-2xl sm:p-10">
@@ -56,18 +56,22 @@ export const PartnerMemoriasBanner: React.FC = () => {
               </div>
 
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C98A4B]/35 bg-[#C98A4B]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#DFA566]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8CA46B]/40 bg-[#4E6137]/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D6E3C3]">
                   <BookHeart className="h-3 w-3" />
-                  Parceiro Cultural · Apoio Kafé
+                  Convite Especial · 100% Gratuito
                 </span>
                 <h2 className="mt-2.5 font-serif text-3xl font-semibold text-[#F7F2E8] sm:text-4xl">
                   Toda boa memória começa ao redor de um bom café.
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#F7F2E8]/78">
-                  Conheça o <strong className="text-[#DFA566]">Memórias</strong> —
-                  nosso projeto parceiro, um acervo digital herdável de histórias
-                  reais de vida, sem algoritmos, curtidas ou pressa. Escreva suas
-                  lembranças e convide quem viveu com você.
+                <p className="mt-2 text-sm leading-relaxed text-[#F7F2E8]/80">
+                  Você está convidado a conhecer e usar o{' '}
+                  <strong className="text-[#DFA566]">Memórias</strong> — nosso
+                  acervo digital herdável de histórias reais de vida com{' '}
+                  <strong className="text-[#D6E3C3]">
+                    acesso totalmente grátis, sem mensalidade, anúncios ou
+                    algoritmos
+                  </strong>
+                  . Escreva suas lembranças e convide quem viveu com você.
                 </p>
               </div>
             </div>
@@ -78,7 +82,7 @@ export const PartnerMemoriasBanner: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#C98A4B] px-6 py-3.5 text-sm font-bold text-[#140D09] shadow-lg transition hover:bg-[#DFA566] active:scale-[0.99]"
             >
-              <span>Conhecer o Memórias</span>
+              <span>Aceitar convite grátis</span>
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>

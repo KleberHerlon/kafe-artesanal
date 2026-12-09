@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingBag, RotateCcw, Menu, X, MapPin } from 'lucide-react';
+import { ShoppingBag, RotateCcw, Menu, X, MapPin, BookHeart } from 'lucide-react';
 import { KafeLogo } from './KafeLogo';
 import { useCart } from '../context/CartContext';
 
@@ -68,10 +68,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
           </button>
 
           <a
-            href="#feiras"
-            className="hidden items-center gap-1.5 rounded-full border border-[#8CA46B]/30 bg-[#4E6137]/25 px-3 py-1.5 text-xs font-medium text-[#D6E3C3] transition hover:bg-[#4E6137]/40 lg:inline-flex"
+            href="https://memorias.relatos.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1.5 rounded-full border border-[#8CA46B]/40 bg-[#4E6137]/30 px-3 py-1.5 text-xs font-semibold text-[#D6E3C3] transition hover:border-[#DFA566] hover:text-[#DFA566] sm:inline-flex"
           >
-            <MapPin className="h-3.5 w-3.5 text-[#8CA46B]" />
+            <BookHeart className="h-3.5 w-3.5 text-[#8CA46B]" />
+            <span>Memórias · Grátis ↗</span>
+          </a>
+
+          <a
+            href="#feiras"
+            className="hidden items-center gap-1.5 rounded-full border border-[#F7F2E8]/20 bg-[#1E140E]/70 px-3 py-1.5 text-xs font-medium text-[#F7F2E8]/85 transition hover:border-[#DFA566] lg:inline-flex"
+          >
+            <MapPin className="h-3.5 w-3.5 text-[#DFA566]" />
             <span>Barraca na Feira</span>
           </a>
 
@@ -115,6 +125,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                 {link.label}
               </a>
             ))}
+            <a
+              href="https://memorias.relatos.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#D6E3C3] hover:text-[#DFA566]"
+            >
+              <BookHeart className="h-4 w-4 text-[#8CA46B]" />
+              <span>Convite Memórias · 100% Grátis ↗</span>
+            </a>
             <button
               type="button"
               onClick={() => {
