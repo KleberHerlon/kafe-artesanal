@@ -6,9 +6,8 @@ import {
   CalendarCheck,
   Bike,
   ExternalLink,
-  Home,
 } from 'lucide-react';
-import { STORE_CONFIG } from '../config/storeConfig';
+import { getActiveFairs, STORE_CONFIG } from '../config/storeConfig';
 import { useCart } from '../context/CartContext';
 import {
   formatCountdownParts,
@@ -16,7 +15,7 @@ import {
 } from '../utils/fairSchedule';
 
 export const FairsScheduleSection: React.FC = () => {
-  const { selectFairAndOpen, selectFixedPickupAndOpen } = useCart();
+  const { selectFairAndOpen } = useCart();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -25,7 +24,7 @@ export const FairsScheduleSection: React.FC = () => {
   }, []);
 
   const upcomingFairs = useMemo(
-    () => getSortedUpcomingFairs(STORE_CONFIG.fairs, now),
+    () => getSortedUpcomingFairs(getActiveFairs(), now),
     [now]
   );
 
@@ -42,16 +41,16 @@ export const FairsScheduleSection: React.FC = () => {
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#4E6137]">
-              Agenda das Feiras & Retirada Fixa
+              Agenda das Feiras & Retirada
             </span>
             <h2 className="mt-2 font-serif text-4xl font-semibold text-[#1E140E] sm:text-5xl">
-              Onde encontrar nossa barraca ou retirar seu café
+              Onde encontrar nossa barraca nas feiras
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#1E140E]/75 sm:text-base">
               Você pode retirar pessoalmente com{' '}
-              <strong>{STORE_CONFIG.brand.owner}</strong> em nossas feiras de São
-              José dos Campos, agendar retirada no endereço fixo no{' '}
-              <strong>Residencial União</strong> ou pedir envio por{' '}
+              <strong>{STORE_CONFIG.brand.owner}</strong> nas nossas feiras de São
+              José dos Campos (**Centro da Juventude** às terças e{' '}
+              **Jardim Satélite** aos domingos) ou receber via{' '}
               <strong>Uber Flash / 99 Entrega</strong>.
             </p>
           </div>
@@ -110,8 +109,8 @@ export const FairsScheduleSection: React.FC = () => {
           )}
         </div>
 
-        {/* Grid das 3 Feiras Reais */}
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {/* Grid das Feiras Ativas */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {upcomingFairs.map(({ fair, formattedDate, relativeBadge, isHappeningNow }, idx) => (
             <article
               key={fair.id}
@@ -168,10 +167,10 @@ export const FairsScheduleSection: React.FC = () => {
                   href={fair.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#2B1C13]/15 px-3 py-1.5 text-xs font-semibold text-[#1E140E] transition hover:border-[#2B1C13]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#2B1C13]/15 px-3.5 py-2 text-xs font-semibold text-[#1E140E] transition hover:border-[#2B1C13]"
                 >
-                  <Navigation className="h-3 w-3 text-[#4E6137]" />
-                  <span>Maps</span>
+                  <Navigation className="h-3.5 w-3.5 text-[#4E6137]" />
+                  <span>Google Maps</span>
                   <ExternalLink className="h-3 w-3 opacity-50" />
                 </a>
 
@@ -179,7 +178,7 @@ export const FairsScheduleSection: React.FC = () => {
                   href={fair.wazeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#2B1C13]/15 px-3 py-1.5 text-xs font-semibold text-[#1E140E] transition hover:border-[#2B1C13]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#2B1C13]/15 px-3.5 py-2 text-xs font-semibold text-[#1E140E] transition hover:border-[#2B1C13]"
                 >
                   <span>Waze</span>
                   <ExternalLink className="h-3 w-3 opacity-50" />
@@ -188,68 +187,18 @@ export const FairsScheduleSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => selectFairAndOpen(fair.id)}
-                  className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#3D4F2B] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4E6137]"
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#3D4F2B] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4E6137]"
                 >
                   <CalendarCheck className="h-3.5 w-3.5" />
-                  <span>Retirar aqui</span>
+                  <span>Retirar nesta feira</span>
                 </button>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Cartão de Destaque: Endereço Fixo para Retirada (Residencial União) */}
-        <div className="mt-8 rounded-3xl border border-[#4E6137]/35 bg-white p-6 shadow-sm sm:p-8">
-          <div className="grid items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4E6137]/15 px-3 py-1 text-xs font-semibold text-[#3D4F2B]">
-                <Home className="h-3.5 w-3.5" />
-                Endereço Fixo para Retirada Combinada
-              </span>
-              <h3 className="mt-2.5 font-serif text-2xl font-semibold text-[#1E140E] sm:text-3xl">
-                {STORE_CONFIG.fixedPickup.title}
-              </h3>
-              <p className="mt-2 text-sm font-medium text-[#1E140E]">
-                📍 {STORE_CONFIG.fixedPickup.address}
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#1E140E]/72">
-                {STORE_CONFIG.fixedPickup.note} Também é o ponto de partida para
-                despachos rápidos via Uber Flash e 99 Entrega.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 lg:col-span-5 lg:justify-end">
-              <a
-                href={STORE_CONFIG.fixedPickup.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#2B1C13]/20 px-4 py-2.5 text-xs font-semibold text-[#1E140E] hover:border-[#2B1C13]"
-              >
-                <Navigation className="h-3.5 w-3.5 text-[#4E6137]" />
-                <span>Google Maps</span>
-              </a>
-              <a
-                href={STORE_CONFIG.fixedPickup.wazeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#2B1C13]/20 px-4 py-2.5 text-xs font-semibold text-[#1E140E] hover:border-[#2B1C13]"
-              >
-                <span>Waze</span>
-              </a>
-              <button
-                type="button"
-                onClick={selectFixedPickupAndOpen}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1E140E] px-5 py-2.5 text-xs font-semibold text-[#F7F2E8] shadow-md transition hover:bg-[#3D4F2B]"
-              >
-                <CalendarCheck className="h-3.5 w-3.5 text-[#DFA566]" />
-                <span>Agendar retirada no Residencial União</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
         {/* Banner explicativo Delivery por App (Uber Flash / 99 Entrega) */}
-        <div className="mt-6 rounded-3xl border border-[#C98A4B]/30 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-8 rounded-3xl border border-[#C98A4B]/30 bg-white p-6 shadow-sm sm:p-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C98A4B]/15 px-3 py-1 text-xs font-semibold text-[#9E4229]">
@@ -257,7 +206,7 @@ export const FairsScheduleSection: React.FC = () => {
                 Delivery Sob Demanda · Uber Flash / 99 Entrega
               </span>
               <h3 className="mt-2 font-serif text-2xl font-semibold text-[#1E140E] sm:text-3xl">
-                Prefere receber em casa ou no trabalho?
+                Não consegue ir à feira? Receba em casa pelo app
               </h3>
             </div>
             <div className="grid gap-4 text-xs text-[#1E140E]/80 sm:grid-cols-3 lg:col-span-7">
@@ -274,7 +223,7 @@ export const FairsScheduleSection: React.FC = () => {
                   2. Escolha o horário
                 </strong>
                 <span className="mt-1 block">
-                  Manhã, tarde (Residencial União) ou saída noturna direto da feira.
+                  Manhã, tarde ou saída noturna direto da barraca da feira.
                 </span>
               </div>
               <div className="rounded-2xl bg-[#F7F2E8] p-4">

@@ -31,17 +31,17 @@ const TESTIMONIALS = [
   },
   {
     name: 'Mariana Costa',
-    context: 'Feira Noturna Parque da Cidade · SJC',
+    context: 'Feira Livre de Domingo · Jardim Satélite',
     product: 'Reserva Heliodora (250g)',
     quote:
       'Provei na barraca do Paulo Cesar e levei na hora. Faz meses que parei de colocar açúcar porque esse café de Heliodora já tem doçura natural.',
   },
   {
     name: 'Rafael Mendes',
-    context: 'Retirada no Residencial União + Pix',
+    context: 'Compra antecipada no Pix + Retirada',
     product: 'Combo Ritual da Feira',
     quote:
-      'Agora reservo pelo site no Pix e retiro na Rua Francisco Darli Campos ou na feira de terça sem pegar fila. Prático e sempre fresquinho.',
+      'Agora reservo pelo site no Pix e passo na barraca na feira de terça sem pegar fila. Prático e sempre fresquinho.',
   },
 ];
 

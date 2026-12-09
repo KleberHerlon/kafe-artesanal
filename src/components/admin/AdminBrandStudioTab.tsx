@@ -212,7 +212,7 @@ export const AdminBrandStudioTab: React.FC = () => {
               <p>• Proprietário: {STORE_CONFIG.brand.owner}</p>
               <p>• WhatsApp & Pix: {STORE_CONFIG.contact.whatsappDisplay}</p>
               <p>• Instagram: {STORE_CONFIG.brand.instagram}</p>
-              <p>• Retirada: {STORE_CONFIG.fixedPickup.shortAddress}</p>
+              <p>• Feiras SJC: Centro da Juventude (Ter) &amp; Jd. Satélite (Dom)</p>
               <p>• Notas, Aroma e Sabor sincronizados com o catálogo</p>
             </div>
 

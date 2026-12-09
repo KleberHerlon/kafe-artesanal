@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, MapPin, ShieldCheck, Flame, QrCode, Sparkles } from 'lucide-react';
-import { STORE_CONFIG } from '../config/storeConfig';
+import { getActiveFairs } from '../config/storeConfig';
 import { getSortedUpcomingFairs } from '../utils/fairSchedule';
 
 export const HeroSection: React.FC = () => {
   const nextFair = useMemo(() => {
-    const sorted = getSortedUpcomingFairs(STORE_CONFIG.fairs);
+    const sorted = getSortedUpcomingFairs(getActiveFairs());
     return sorted[0];
   }, []);
 

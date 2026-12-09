@@ -386,8 +386,8 @@ export const ProductCatalog: React.FC = () => {
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#1E140E]/75 sm:text-base">
               Direto de Heliodora-MG, sem misturebas e moído na hora se preferir.
-              Pague no Pix e escolha retirar na feira, no Residencial União ou
-              receber por app.
+              Pague no Pix e retire na barraca da feira ou receba por Uber Flash /
+              99 Entrega.
             </p>
           </div>
 

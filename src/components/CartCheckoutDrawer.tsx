@@ -7,7 +7,6 @@ import {
   Minus,
   Trash2,
   MapPin,
-  Home,
   Bike,
   QrCode,
   Copy,
@@ -18,7 +17,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
-import { STORE_CONFIG } from '../config/storeConfig';
+import { getActiveFairs, STORE_CONFIG } from '../config/storeConfig';
 import { useCart } from '../context/CartContext';
 import { useStoreData } from '../context/StoreDataContext';
 import { getNextOccurrence } from '../utils/fairSchedule';
@@ -44,14 +43,17 @@ export const CartCheckoutDrawer: React.FC = () => {
   } = useCart();
 
   const { activeProducts, recordOrder } = useStoreData();
+  const activeFairs = useMemo(() => getActiveFairs(), []);
 
   const [step, setStep] = useState<CheckoutStep>(1);
-  const [fulfillmentMode, setFulfillmentMode] = useState<FulfillmentMode>(
-    selectedFulfillmentMode
+  const [fulfillmentMode, setFulfillmentMode] = useState<FulfillmentMode>(() =>
+    selectedFulfillmentMode === 'app_delivery' ? 'app_delivery' : 'fair_pickup'
   );
 
   useEffect(() => {
-    setFulfillmentMode(selectedFulfillmentMode);
+    setFulfillmentMode(
+      selectedFulfillmentMode === 'app_delivery' ? 'app_delivery' : 'fair_pickup'
+    );
   }, [selectedFulfillmentMode]);
 
   // Dados cliente
@@ -60,13 +62,18 @@ export const CartCheckoutDrawer: React.FC = () => {
   const [notes, setNotes] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Retirada na feira
+  // Retirada na feira (somente feiras ativas)
   const selectedFair = useMemo(
-    () =>
-      STORE_CONFIG.fairs.find((f) => f.id === selectedFairId) ??
-      STORE_CONFIG.fairs[0],
-    [selectedFairId]
+    () => activeFairs.find((f) => f.id === selectedFairId) ?? activeFairs[0],
+    [activeFairs, selectedFairId]
   );
+
+  useEffect(() => {
+    if (selectedFair && selectedFair.id !== selectedFairId) {
+      setSelectedFairId(selectedFair.id);
+    }
+  }, [selectedFair, selectedFairId, setSelectedFairId]);
+
   const selectedFairOccurrence = useMemo(
     () => getNextOccurrence(selectedFair),
     [selectedFair]
@@ -80,12 +87,6 @@ export const CartCheckoutDrawer: React.FC = () => {
       setPickupSlot(selectedFair.pickupSlots[0]);
     }
   }, [selectedFair]);
-
-  // Retirada fixa (Residencial União)
-  const [fixedPickupDay, setFixedPickupDay] = useState('Hoje / Próximo dia útil');
-  const [fixedPickupSlot, setFixedPickupSlot] = useState(
-    STORE_CONFIG.fixedPickup.pickupSlots[0] ?? 'Manhã (09h00 – 12h00)'
-  );
 
   // Delivery App
   const [deliveryApp, setDeliveryApp] = useState<'Uber Flash' | '99 Entrega'>(
@@ -145,7 +146,7 @@ export const CartCheckoutDrawer: React.FC = () => {
     };
   }, [pixPayload, step]);
 
-  const handleModeChange = (mode: FulfillmentMode) => {
+  const handleModeChange = (mode: 'fair_pickup' | 'app_delivery') => {
     setFulfillmentMode(mode);
     setSelectedFulfillmentMode(mode);
   };
@@ -175,9 +176,7 @@ export const CartCheckoutDrawer: React.FC = () => {
     const fulfillmentLabel =
       fulfillmentMode === 'fair_pickup'
         ? `${selectedFair.name} (${selectedFairOccurrence.formattedDate} · ${pickupSlot})`
-        : fulfillmentMode === 'fixed_pickup'
-          ? `Residencial União — Rua Francisco Darli Campos, 36 (${fixedPickupDay} · ${fixedPickupSlot})`
-          : `${deliveryApp} — ${streetAddress}, ${neighborhood} (${deliveryWindow})`;
+        : `${deliveryApp} — ${streetAddress}, ${neighborhood} (${deliveryWindow})`;
 
     const totalQty = items.reduce((acc, i) => acc + i.quantity, 0);
 
@@ -232,8 +231,6 @@ export const CartCheckoutDrawer: React.FC = () => {
       fairName: selectedFair.name,
       fairDate: `${selectedFairOccurrence.formattedDate} (${selectedFairOccurrence.relativeBadge})`,
       pickupSlot,
-      fixedPickupDay,
-      fixedPickupSlot,
       deliveryApp,
       deliveryPreference,
       deliveryWindow,
@@ -259,8 +256,6 @@ export const CartCheckoutDrawer: React.FC = () => {
     selectedFairOccurrence.formattedDate,
     selectedFairOccurrence.relativeBadge,
     pickupSlot,
-    fixedPickupDay,
-    fixedPickupSlot,
     deliveryApp,
     deliveryPreference,
     deliveryWindow,
@@ -449,75 +444,58 @@ export const CartCheckoutDrawer: React.FC = () => {
 
                       <div className="rounded-2xl border border-[#4E6137]/25 bg-[#4E6137]/10 p-4 text-xs text-[#2B1C13]">
                         <strong className="font-semibold text-[#3D4F2B]">
-                          3 formas práticas de receber:
+                          Torra fresca garantida:
                         </strong>{' '}
-                        Retirar na Feira Noturna/Domingo, retirar no endereço fixo
-                        (Residencial União) ou receber via Uber Flash / 99 Entrega.
+                        no próximo passo você escolhe retirar na barraca da feira
+                        (Centro da Juventude ou Jardim Satélite) ou receber via Uber
+                        Flash / 99 Entrega.
                       </div>
                     </div>
                   )}
                 </div>
               )}
 
-              {/* ETAPA 2: MODALIDADE (3 OPÇÕES) */}
+              {/* ETAPA 2: MODALIDADE (2 OPÇÕES: FEIRA OU DELIVERY APP) */}
               {step === 2 && (
                 <div className="space-y-5">
                   <div>
                     <span className="block text-xs font-semibold uppercase tracking-wider text-[#1E140E]/65">
                       Como deseja receber?
                     </span>
-                    <div className="mt-2 grid grid-cols-3 gap-2">
+                    <div className="mt-2 grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={() => handleModeChange('fair_pickup')}
-                        className={`flex flex-col items-start rounded-2xl border p-3 text-left transition ${
+                        className={`flex flex-col items-start rounded-2xl border p-3.5 text-left transition ${
                           fulfillmentMode === 'fair_pickup'
                             ? 'border-[#3D4F2B] bg-[#3D4F2B] text-white shadow-md'
                             : 'border-[#2B1C13]/15 bg-white text-[#1E140E]'
                         }`}
                       >
                         <MapPin className="h-4 w-4" />
-                        <span className="mt-2 text-[11px] font-bold leading-tight">
+                        <span className="mt-2 text-xs font-bold">
                           Retirar na Feira
                         </span>
-                        <span className="mt-0.5 text-[10px] opacity-80">
-                          Grátis
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleModeChange('fixed_pickup')}
-                        className={`flex flex-col items-start rounded-2xl border p-3 text-left transition ${
-                          fulfillmentMode === 'fixed_pickup'
-                            ? 'border-[#1E140E] bg-[#1E140E] text-[#F7F2E8] shadow-md'
-                            : 'border-[#2B1C13]/15 bg-white text-[#1E140E]'
-                        }`}
-                      >
-                        <Home className="h-4 w-4" />
-                        <span className="mt-2 text-[11px] font-bold leading-tight">
-                          Residencial União
-                        </span>
-                        <span className="mt-0.5 text-[10px] opacity-80">
-                          Ponto fixo
+                        <span className="mt-0.5 text-[11px] opacity-80">
+                          Grátis · Centro da Juventude / Satélite
                         </span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleModeChange('app_delivery')}
-                        className={`flex flex-col items-start rounded-2xl border p-3 text-left transition ${
+                        className={`flex flex-col items-start rounded-2xl border p-3.5 text-left transition ${
                           fulfillmentMode === 'app_delivery'
                             ? 'border-[#9E4229] bg-[#9E4229] text-white shadow-md'
                             : 'border-[#2B1C13]/15 bg-white text-[#1E140E]'
                         }`}
                       >
                         <Bike className="h-4 w-4" />
-                        <span className="mt-2 text-[11px] font-bold leading-tight">
-                          Delivery App
+                        <span className="mt-2 text-xs font-bold">
+                          Delivery por App
                         </span>
-                        <span className="mt-0.5 text-[10px] opacity-80">
-                          Uber / 99
+                        <span className="mt-0.5 text-[11px] opacity-80">
+                          Uber Flash ou 99 Entrega
                         </span>
                       </button>
                     </div>
@@ -555,7 +533,7 @@ export const CartCheckoutDrawer: React.FC = () => {
                   </div>
 
                   {/* Opção 1: Retirada na Feira */}
-                  {fulfillmentMode === 'fair_pickup' && (
+                  {fulfillmentMode === 'fair_pickup' ? (
                     <div className="space-y-3 rounded-2xl border border-[#2B1C13]/10 bg-white p-4">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-[#3D4F2B]">
                         Agendar retirada na barraca
@@ -566,11 +544,11 @@ export const CartCheckoutDrawer: React.FC = () => {
                           Escolha a feira
                         </label>
                         <select
-                          value={selectedFairId}
+                          value={selectedFair.id}
                           onChange={(e) => setSelectedFairId(e.target.value)}
                           className="mt-1 w-full rounded-xl border border-[#2B1C13]/18 bg-[#F7F2E8]/60 px-3 py-2 text-xs font-semibold focus:border-[#C98A4B] focus:outline-none"
                         >
-                          {STORE_CONFIG.fairs.map((fair) => {
+                          {activeFairs.map((fair) => {
                             const occ = getNextOccurrence(fair);
                             return (
                               <option key={fair.id} value={fair.id}>
@@ -610,63 +588,8 @@ export const CartCheckoutDrawer: React.FC = () => {
                         </p>
                       </div>
                     </div>
-                  )}
-
-                  {/* Opção 2: Endereço Fixo Residencial União */}
-                  {fulfillmentMode === 'fixed_pickup' && (
-                    <div className="space-y-3 rounded-2xl border border-[#2B1C13]/10 bg-white p-4">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#1E140E]">
-                        Retirada no Ponto Fixo — Residencial União
-                      </h4>
-
-                      <div className="rounded-xl bg-[#F7F2E8] p-3 text-xs text-[#1E140E]">
-                        <p className="font-semibold">
-                          📍 {STORE_CONFIG.fixedPickup.address}
-                        </p>
-                        <p className="mt-1 text-[11px] text-[#4E6137]">
-                          {STORE_CONFIG.fixedPickup.note}
-                        </p>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-medium text-[#1E140E]/80">
-                          Dia desejado para retirada
-                        </label>
-                        <input
-                          type="text"
-                          value={fixedPickupDay}
-                          onChange={(e) => setFixedPickupDay(e.target.value)}
-                          placeholder="Ex: Quinta-feira, 10/12"
-                          className="mt-1 w-full rounded-xl border border-[#2B1C13]/18 bg-[#F7F2E8]/60 px-3 py-2 text-xs font-medium focus:border-[#C98A4B] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-medium text-[#1E140E]/80">
-                          Período preferido
-                        </label>
-                        <div className="mt-1.5 flex flex-wrap gap-2">
-                          {STORE_CONFIG.fixedPickup.pickupSlots.map((slot) => (
-                            <button
-                              key={slot}
-                              type="button"
-                              onClick={() => setFixedPickupSlot(slot)}
-                              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-                                fixedPickupSlot === slot
-                                  ? 'border-[#1E140E] bg-[#1E140E] text-[#F7F2E8]'
-                                  : 'border-[#2B1C13]/15 bg-[#F7F2E8] text-[#1E140E]'
-                              }`}
-                            >
-                              {slot}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Opção 3: Delivery via App */}
-                  {fulfillmentMode === 'app_delivery' && (
+                  ) : (
+                    /* Opção 2: Delivery via App */
                     <div className="space-y-3 rounded-2xl border border-[#2B1C13]/10 bg-white p-4">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-[#9E4229]">
                         Delivery via Uber Flash / 99 Entrega

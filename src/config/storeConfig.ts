@@ -70,6 +70,7 @@ export interface FairLocation {
   badge?: string;
   highlightNote: string;
   isSampleAddress?: boolean;
+  active?: boolean;
   pickupSlots: string[];
   mapsUrl: string;
   wazeUrl: string;
@@ -135,19 +136,19 @@ export const STORE_CONFIG = {
   delivery: {
     supportedApps: ['Uber Flash', '99 Entrega'] as const,
     originReference:
-      'Saída: Rua Francisco Darli Campos, 36 — Residencial União, São José dos Campos - SP',
+      'Saída: São José dos Campos - SP · Direto da nossa torrefação / barraca',
     howItWorks:
-      'Sem taxas abusivas de aplicativos de comida: você paga apenas o café via Pix e combinamos o envio rápido por Uber Flash ou 99 Entrega saindo do Residencial União ou direto da barraca.',
+      'Sem taxas abusivas de aplicativos de comida: você paga apenas o café via Pix e combinamos o envio rápido por Uber Flash ou 99 Entrega em São José dos Campos.',
     windows: [
       {
         id: 'manha',
         label: 'Manhã (09h – 12h)',
-        detail: 'Saída do Residencial União',
+        detail: 'Despacho agendado em São José dos Campos',
       },
       {
         id: 'tarde',
         label: 'Tarde (14h – 17h)',
-        detail: 'Saída do Residencial União',
+        detail: 'Despacho agendado em São José dos Campos',
       },
       {
         id: 'feira-noturna',
@@ -177,6 +178,7 @@ export const STORE_CONFIG = {
       highlightNote:
         'Café 100% puro sem misturebas — provou na hora, levou moído ou em grãos.',
       isSampleAddress: false,
+      active: true,
       pickupSlots: ['17h30 – 18h30', '18h30 – 20h00', '20h00 – 21h30'],
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=Rua+Aurora+Pinto+da+Cunha+131+Centro+da+Juventude+Sao+Jose+dos+Campos',
@@ -201,6 +203,7 @@ export const STORE_CONFIG = {
       highlightNote:
         'Reserve pelo Pix no site e passe apenas para retirar sem fila no horário de pico.',
       isSampleAddress: false,
+      active: false, // Temporariamente inativa (apenas Jd. Satélite e Centro da Juventude ativos)
       pickupSlots: ['17h30 – 18h30', '18h30 – 20h00', '20h00 – 21h30'],
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=Rua+Olivo+Gomes+Parque+da+Cidade+Santana+Sao+Jose+dos+Campos',
@@ -225,6 +228,7 @@ export const STORE_CONFIG = {
       highlightNote:
         'Ideal para garantir o café artesanal da semana inteira logo no domingo de manhã.',
       isSampleAddress: false,
+      active: true,
       pickupSlots: ['07h30 – 09h00', '09h00 – 11h00', '11h00 – 12h45'],
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=Paroquia+Espirito+Santo+Jardim+Satelite+Sao+Jose+dos+Campos',
@@ -380,3 +384,7 @@ export const STORE_CONFIG = {
     },
   ] as CoffeeProduct[],
 };
+
+export function getActiveFairs(): FairLocation[] {
+  return STORE_CONFIG.fairs.filter((fair) => fair.active !== false);
+}

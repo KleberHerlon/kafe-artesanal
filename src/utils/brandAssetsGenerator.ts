@@ -302,7 +302,7 @@ export async function renderProductLabelToCanvas(
   ctx.fillStyle = textMuted;
   ctx.font = '500 21px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText(
-    `Ponto de Retirada: ${STORE_CONFIG.fixedPickup.shortAddress} · São José dos Campos - SP`,
+    'Feiras SJC: Centro da Juventude (Ter) & Jardim Satélite (Dom)',
     W / 2,
     1486
   );
@@ -351,7 +351,7 @@ export function buildProductLabelSvg(options: LabelArtOptions): string {
   <text x="600" y="1348" text-anchor="middle" fill="${olive}" font-family="Arial, sans-serif" font-size="21" font-weight="700">PRODUÇÃO &amp; CURADORIA ARTESANAL</text>
   <text x="600" y="1396" text-anchor="middle" fill="${textMain}" font-family="Georgia, serif" font-size="38" font-weight="700">${escapeXml(STORE_CONFIG.brand.owner)}</text>
   <text x="600" y="1442" text-anchor="middle" fill="${accent}" font-family="Arial, sans-serif" font-size="25" font-weight="700">WhatsApp &amp; Pix: ${escapeXml(STORE_CONFIG.contact.whatsappDisplay)}  |  Instagram: ${escapeXml(STORE_CONFIG.brand.instagram)}</text>
-  <text x="600" y="1486" text-anchor="middle" fill="${textMuted}" font-family="Arial, sans-serif" font-size="20">Ponto de Retirada: ${escapeXml(STORE_CONFIG.fixedPickup.shortAddress)} · São José dos Campos - SP</text>
+  <text x="600" y="1486" text-anchor="middle" fill="${textMuted}" font-family="Arial, sans-serif" font-size="20">Feiras SJC: Centro da Juventude (Ter) &amp; Jardim Satélite (Dom)</text>
 </svg>`;
 }
 
@@ -440,7 +440,7 @@ export async function renderRoundStickerToCanvas(
 
   ctx.fillStyle = isDark ? 'rgba(247,242,232,0.68)' : 'rgba(30,20,14,0.72)';
   ctx.font = '500 20px "Plus Jakarta Sans", Arial, sans-serif';
-  ctx.fillText('Rua Francisco Darli Campos, 36 · Res. União · SJC', S / 2, 912);
+  ctx.fillText('Feiras SJC: Centro da Juventude & Jd. Satélite', S / 2, 912);
 }
 
 export function buildRoundStickerSvg(theme: 'dark' | 'light' = 'dark'): string {
@@ -469,7 +469,7 @@ export function buildRoundStickerSvg(theme: 'dark' | 'light' = 'dark'): string {
   <text x="540" y="755" text-anchor="middle" fill="${textMain}" font-family="Georgia, serif" font-size="38" font-weight="700">${escapeXml(STORE_CONFIG.brand.owner)}</text>
   <text x="540" y="810" text-anchor="middle" fill="${accent}" font-family="Arial, sans-serif" font-size="28" font-weight="700">WhatsApp &amp; Pix: ${escapeXml(STORE_CONFIG.contact.whatsappDisplay)}</text>
   <text x="540" y="858" text-anchor="middle" fill="${olive}" font-family="Arial, sans-serif" font-size="24" font-weight="600">${escapeXml(STORE_CONFIG.brand.instagram)}</text>
-  <text x="540" y="912" text-anchor="middle" fill="${textMain}" fill-opacity="0.72" font-family="Arial, sans-serif" font-size="20">Rua Francisco Darli Campos, 36 · Res. União · SJC</text>
+  <text x="540" y="912" text-anchor="middle" fill="${textMain}" fill-opacity="0.72" font-family="Arial, sans-serif" font-size="20">Feiras SJC: Centro da Juventude &amp; Jd. Satélite</text>
 </svg>`;
 }
 
@@ -526,7 +526,7 @@ export async function renderHorizontalBannerToCanvas(
   ctx.fillStyle = accent;
   ctx.font = '600 24px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText(
-    `${STORE_CONFIG.brand.instagram}   ·   Retirada: ${STORE_CONFIG.fixedPickup.shortAddress} · SJC`,
+    `${STORE_CONFIG.brand.instagram}   ·   Feiras SJC: Centro da Juventude (Ter) & Jd. Satélite (Dom)`,
     525,
     512
   );

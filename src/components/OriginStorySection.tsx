@@ -38,7 +38,7 @@ const STEPS = [
     image: '/images/feira-barraca.jpg',
     imageAlt: 'Barraca listrada azul e branca na Feira Noturna com pacotes artesanais e coadores',
     caption: 'Feira Noturna · São José dos Campos',
-    text: `Direto com ${STORE_CONFIG.brand.owner} na Feira Noturna ou no Residencial União: café 100% puro, sem misturebas, moído na hora para o seu método.`,
+    text: `Direto com ${STORE_CONFIG.brand.owner} nas feiras de São José dos Campos: café 100% puro, sem misturebas, moído na hora para o seu método.`,
   },
 ];
 

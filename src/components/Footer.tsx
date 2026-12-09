@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a href="#feiras" className="hover:text-[#DFA566]">
-                Feiras & Retirada Fixa
+                Endereços das Feiras
               </a>
             </li>
             <li>
@@ -95,7 +95,10 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
           <div className="flex items-start gap-2 text-[#F7F2E8]/80">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8CA46B]" />
-            <span>{STORE_CONFIG.fixedPickup.address}</span>
+            <span>
+              São José dos Campos - SP · Feiras: Centro da Juventude (Ter) &amp;
+              Jd. Satélite (Dom)
+            </span>
           </div>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <a

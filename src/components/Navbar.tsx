@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: '#quiz-sommelier', label: 'Sommelier' },
   { href: '#catalogo', label: 'Cafés' },
   { href: '#origem', label: 'Produção Artesanal' },
-  { href: '#feiras', label: 'Feiras & Retirada' },
+  { href: '#feiras', label: 'Feiras' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             className="hidden items-center gap-1.5 rounded-full border border-[#8CA46B]/30 bg-[#4E6137]/25 px-3 py-1.5 text-xs font-medium text-[#D6E3C3] transition hover:bg-[#4E6137]/40 lg:inline-flex"
           >
             <MapPin className="h-3.5 w-3.5 text-[#8CA46B]" />
-            <span>Feiras & Retirada</span>
+            <span>Barraca na Feira</span>
           </a>
 
           <button
