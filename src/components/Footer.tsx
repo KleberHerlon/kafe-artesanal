@@ -76,6 +76,16 @@ export const Footer: React.FC<FooterProps> = ({
                 Feiras & Retirada Fixa
               </a>
             </li>
+            <li>
+              <a
+                href="https://memorias.relatos.workers.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#DFA566] hover:underline"
+              >
+                Parceiro: Memórias ↗
+              </a>
+            </li>
           </ul>
         </div>
 

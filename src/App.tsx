@@ -11,6 +11,7 @@ import { ProductCatalog } from './components/ProductCatalog';
 import { OriginStorySection } from './components/OriginStorySection';
 import { FairsScheduleSection } from './components/FairsScheduleSection';
 import { SocialProofSection } from './components/SocialProofSection';
+import { PartnerMemoriasBanner } from './components/PartnerMemoriasBanner';
 import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
 import { Footer } from './components/Footer';
 import { AdminPanel } from './components/admin/AdminPanel';
@@ -72,6 +73,7 @@ const KafeExperience: React.FC = () => {
         <OriginStorySection />
         <FairsScheduleSection />
         <SocialProofSection />
+        <PartnerMemoriasBanner />
       </main>
 
       <Footer
