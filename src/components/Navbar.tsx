@@ -133,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#D6E3C3] hover:text-[#DFA566]"
             >
               <BookHeart className="h-4 w-4 text-[#8CA46B]" />
-              <span>Convite Memórias · 100% Grátis ↗</span>
+              <span>Memórias · 100% Grátis ↗</span>
             </a>
             <button
               type="button"

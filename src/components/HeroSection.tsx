@@ -104,7 +104,7 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Convite Especial 100% Grátis para o Memórias visível na primeira dobra */}
+          {/* Acesso direto 100% Grátis para o Memórias na primeira dobra */}
           <div className="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-[#8CA46B]/35 bg-[#1E140E]/90 px-4 py-3.5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3 sm:items-center">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#9E4229] font-serif text-sm font-bold text-[#F7F2E8] ring-1 ring-[#DFA566]/50 sm:mt-0">
@@ -113,11 +113,11 @@ export const HeroSection: React.FC = () => {
               <div className="text-xs leading-snug text-[#F7F2E8]/85">
                 <span className="inline-flex items-center gap-1 font-bold text-[#D6E3C3]">
                   <BookHeart className="h-3.5 w-3.5 text-[#8CA46B]" />
-                  Convite Especial · 100% Grátis:
+                  Projeto Parceiro · 100% Grátis:
                 </span>{' '}
-                guarde histórias reais da sua família no nosso parceiro{' '}
-                <strong className="text-[#DFA566]">Memórias</strong> — acesso
-                totalmente gratuito!
+                conheça o <strong className="text-[#DFA566]">Memórias</strong> e
+                guarde histórias reais da sua família com acesso totalmente
+                gratuito.
               </div>
             </div>
             <a
@@ -126,7 +126,7 @@ export const HeroSection: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#DFA566]/45 bg-[#140D09] px-4 py-2 text-xs font-semibold text-[#DFA566] transition hover:bg-[#C98A4B] hover:text-[#140D09]"
             >
-              <span>Aceitar convite</span>
+              <span>Acessar Memórias</span>
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
